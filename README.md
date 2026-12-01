@@ -30,3 +30,9 @@ Implementation of custom Windows Desktop Widgets.
 - Shows today's Apple Calendar events as a departure board.
 - Uses Lua to parse the calendar's iCal feed, including recurring events.
 - Setup: share the iCloud calendar as a Public Calendar, copy `calendar_widget/Feeds.example.inc` to `Feeds.inc`, and paste the link (with `webcal://` changed to `https://`) as `AppleURL`.
+
+### DSA Widget
+
+- Shows DSA problems solved per day this month as a contribution grid, plus the month total.
+- Data lives in `dsa_widget/solved.txt`, one line per day: `2026-12-01=3`. Missing days count as 0.
+- The widget rereads the file every minute.
