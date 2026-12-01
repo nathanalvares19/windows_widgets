@@ -1,14 +1,16 @@
--- Dsa.lua: draws this month's DSA problems-solved grid from solved.txt (lines like 2026-12-01=3).
+-- Dsa.lua: draws this month's DSA problems-solved calendar from solved.txt (lines like 2026-12-01=3).
 
-local P, LEFT, TOP = 14, 42, 48   -- padding, grid left (after weekday labels), grid top
-local C, PITCH = 24, 28           -- cell size, cell + gutter
+local W, P, TOP = 344, 14, 64     -- card width (matches the United ticket), padding, grid top
+local C, PITCH = 40, 46           -- cell size, cell + gutter
 
-local CANVAS, BORDER = '13,17,23', '48,54,61'
-local EMPTY, GREEN = '22,27,34', '57,211,83'
-local FG, MUTED = '230,237,243', '125,133,144'
+-- GitHub dark (Primer) tokens
+local CANVAS, BORDER = '13,17,23', '61,68,77'
+local EMPTY, EDGE, GREEN = '21,27,35', '240,246,252,18', '57,211,83'
+local FG, MUTED = '240,246,252', '145,152,161'
 
 local function set(meter, option, value) SKIN:Bang('!SetOption', meter, option, value) end
 local function show(meter, on) SKIN:Bang(on and '!ShowMeter' or '!HideMeter', meter) end
+local function key(y, m, d) return os.date('%Y-%m-%d', os.time({ year = y, month = m, day = d, hour = 12 })) end
 
 -- { ['2026-12-01'] = 3, ... }; missing file = no data yet
 local function readCounts()
@@ -23,8 +25,21 @@ local function readCounts()
     return counts
 end
 
+-- GitHub-style tooltip: "2 problems solved on December 1st."
+local function ordinal(d)
+    local s = (d % 100 >= 11 and d % 100 <= 13) and 'th' or ({ 'st', 'nd', 'rd' })[d % 10] or 'th'
+    return d .. s
+end
+
+local function tip(n, d)
+    local what = n == 0 and 'No problems' or n == 1 and '1 problem' or n .. ' problems'
+    return string.format('%s solved on %s %s.', what, os.date('%B'), ordinal(d))
+end
+
+local function days(n) return n == 1 and '1 day' or n .. ' days' end
+
 local function cell(x, y, fill, stroke, width)
-    return string.format('Rectangle %d,%d,%d,%d,3 | Fill Color %s | StrokeWidth %s | Stroke Color %s', x, y, C, C, fill, width, stroke)
+    return string.format('Rectangle %d,%d,%d,%d,5 | Fill Color %s | StrokeWidth %s | Stroke Color %s', x, y, C, C, fill, width, stroke)
 end
 
 function Update()
@@ -32,43 +47,62 @@ function Update()
     local counts = readCounts()
     local first = os.date('*t', os.time({ year = t.year, month = t.month, day = 1, hour = 12 }))
     local offset = (first.wday + 5) % 7                                     -- Monday = 0
-    local days = os.date('*t', os.time({ year = t.year, month = t.month + 1, day = 0, hour = 12 })).day
-    local cols = math.ceil((offset + days) / 7)
-    local W = LEFT + cols * PITCH - 4 + P
+    local last = os.date('*t', os.time({ year = t.year, month = t.month + 1, day = 0, hour = 12 })).day
+    local rows = math.ceil((offset + last) / 7)
+    local bottom = TOP + rows * PITCH - (PITCH - C)
 
-    local total = 0
+    local total, run, best = 0, 0, 0
     for d = 1, 31 do
-        local meter, shape = 'D' .. d, 'Shape' .. (d + 1)
-        if d > days then
+        local count, num, shape = 'D' .. d, 'N' .. d, 'Shape' .. (d + 1)
+        if d > last then
             set('Board', shape, 'Rectangle 0,0,0,0 | StrokeWidth 0')
-            show(meter, false)
+            show(count, false)
+            show(num, false)
         else
             local i = offset + d - 1
-            local x, y = LEFT + math.floor(i / 7) * PITCH, TOP + (i % 7) * PITCH
-            local n = counts[string.format('%04d-%02d-%02d', t.year, t.month, d)] or 0
-            local future = d > t.day
-            total = total + n
-
-            if future then
-                set('Board', shape, cell(x, y, EMPTY .. ',110', BORDER .. ',90', 1))
-            elseif n > 0 then
-                set('Board', shape, cell(x, y, GREEN, d == t.day and FG or GREEN, d == t.day and 1.5 or 0))
-            else
-                set('Board', shape, cell(x, y, EMPTY, d == t.day and FG or BORDER, d == t.day and 1.5 or 1))
+            local x, y = P + (i % 7) * PITCH, TOP + math.floor(i / 7) * PITCH
+            local n = counts[key(t.year, t.month, d)] or 0
+            local future, today = d > t.day, d == t.day
+            if not future then
+                total = total + n
+                run = n > 0 and run + 1 or 0
+                best = math.max(best, run)
             end
 
-            show(meter, not future)
-            set(meter, 'Text', n)
-            set(meter, 'X', x + C / 2)
-            set(meter, 'Y', y + C / 2)
-            set(meter, 'FontColor', n > 0 and CANVAS or MUTED)
+            if future then
+                set('Board', shape, cell(x, y, EMPTY .. ',120', EDGE, 1))
+            elseif n > 0 then
+                set('Board', shape, cell(x, y, GREEN, today and FG or GREEN, today and 2 or 0))
+            else
+                set('Board', shape, cell(x, y, EMPTY, today and FG or EDGE, today and 2 or 1))
+            end
+
+            set(num, 'Text', d)
+            set(num, 'X', x + 5)
+            set(num, 'Y', y + 3)
+            set(num, 'FontColor', n > 0 and not future and CANVAS .. ',150' or future and MUTED .. ',90' or MUTED)
+            show(num, true)
+
+            show(count, not future)
+            set(count, 'Text', n)
+            set(count, 'X', x + C / 2)
+            set(count, 'Y', y + C / 2 + 4)
+            set(count, 'FontColor', n > 0 and CANVAS or MUTED)
+            set(count, 'ToolTipText', tip(n, d))
         end
     end
 
-    set('Board', 'Shape', string.format('Rectangle 0.5,0.5,%d,%d,8 | Fill Color %s | StrokeWidth 1 | Stroke Color %s', W - 1, TOP + 7 * PITCH - 4 + P, CANVAS, BORDER))
-    set('Month', 'Text', os.date('%B'))
+    -- current streak counts back across months; today still at 0 doesn't break it yet
+    local streak, back = 0, (counts[key(t.year, t.month, t.day)] or 0) > 0 and 0 or 1
+    while (counts[key(t.year, t.month, t.day - back - streak)] or 0) > 0 do streak = streak + 1 end
+
+    set('Board', 'Shape', string.format('Rectangle 0.5,0.5,%d,%d,6 | Fill Color %s | StrokeWidth 1 | Stroke Color %s', W - 1, bottom + 38, CANVAS, BORDER))
+    set('Month', 'Text', os.date('%B %Y'))
     set('Total', 'Text', total .. ' solved')
-    set('Total', 'X', W - P)
+    set('Streak', 'Text', days(streak) .. ' streak')
+    set('Streak', 'Y', bottom + 20)
+    set('Best', 'Text', 'month best ' .. days(best))
+    set('Best', 'Y', bottom + 20)
 
     SKIN:Bang('!UpdateMeter', '*')
     SKIN:Bang('!Redraw')
