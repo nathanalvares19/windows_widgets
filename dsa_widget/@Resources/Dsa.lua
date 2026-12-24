@@ -3,10 +3,11 @@
 local W, P, TOP = 344, 14, 64     -- card width (matches the United ticket), padding, grid top
 local C, PITCH = 40, 46           -- cell size, cell + gutter
 
--- GitHub dark (Primer) tokens
-local CANVAS, BORDER = '13,17,23', '61,68,77'
-local EMPTY, EDGE, GREEN = '21,27,35', '240,246,252,18', '57,211,83'
-local FG, MUTED = '240,246,252', '145,152,161'
+-- warm paper and faded red: cousins of the United ticket's colours, not copies
+local CANVAS, BORDER = '243,241,236', '214,211,204'
+local EMPTY, EDGE = '233,230,223', '34,32,29,18'
+local SOLVED, SOLVED_INK, SOLVED_DATE = '224,177,166', '66,27,20', '112,54,43'
+local FG, MUTED, FAINT = '34,32,29', '98,95,89', '132,128,120'
 
 local function set(meter, option, value) SKIN:Bang('!SetOption', meter, option, value) end
 local function show(meter, on) SKIN:Bang(on and '!ShowMeter' or '!HideMeter', meter) end
@@ -72,7 +73,7 @@ function Update()
             if future then
                 set('Board', shape, cell(x, y, EMPTY .. ',120', EDGE, 1))
             elseif n > 0 then
-                set('Board', shape, cell(x, y, GREEN, today and FG or GREEN, today and 2 or 0))
+                set('Board', shape, cell(x, y, SOLVED, today and FG or SOLVED, today and 2 or 0))
             else
                 set('Board', shape, cell(x, y, EMPTY, today and FG or EDGE, today and 2 or 1))
             end
@@ -80,14 +81,14 @@ function Update()
             set(num, 'Text', d)
             set(num, 'X', x + 5)
             set(num, 'Y', y + 3)
-            set(num, 'FontColor', n > 0 and not future and CANVAS .. ',150' or future and MUTED .. ',90' or MUTED)
+            set(num, 'FontColor', n > 0 and not future and SOLVED_DATE or future and FAINT or MUTED)
             show(num, true)
 
             show(count, not future)
             set(count, 'Text', n)
             set(count, 'X', x + C / 2)
             set(count, 'Y', y + C / 2 + 4)
-            set(count, 'FontColor', n > 0 and CANVAS or MUTED)
+            set(count, 'FontColor', n > 0 and SOLVED_INK or MUTED)
             set(count, 'ToolTipText', tip(n, d))
         end
     end

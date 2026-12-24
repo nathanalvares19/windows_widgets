@@ -18,11 +18,11 @@ Position: mirrors the United ticket. Rainmeter.ini [Dsa] WindowX=45R, AnchorX=0R
 
 THESIS: The month as a GitHub contribution graph: the familiar grid, executed with GitHub's own precision. It refuses novelty skins on a pattern the owner already reads fluently.
 
-OWN-WORLD: GitHub dark (current Primer): canvas 13,17,23, border 61,68,77, empty cell 21,27,35 with a near-invisible 1px edge, one green 57,211,83 for solved. Text fg 240,246,252, muted 145,152,161. Hovering a day shows GitHub's tooltip wording. Segoe UI (the platform face, as GitHub uses system-ui). Card radius 6.
+OWN-WORLD: warm paper, a quiet cousin of the United ticket (user call, 2026-12-24: the green-on-dark GitHub palette stood out too much; similar colours to the ticket, never its exact ones). Canvas 243,241,236, border 214,211,204, empty cell 233,230,223 with a near-invisible 1px edge, one faded clay red 224,177,166 for solved with 66,27,20 count and 112,54,43 date. Text fg 34,32,29, muted 98,95,89, future dates 132,128,120. Hovering a day shows GitHub's tooltip wording. Segoe UI (the platform face, as GitHub uses system-ui). Card radius 6.
 
-STORY: Glance: total this month, which days have green, today's count. Done.
+STORY: Glance: total this month, which days are filled, today's count. Done.
 
-FIRST VIEWPORT: Card 344 wide (the United ticket's width), top-right. Header: "DSA" bold, month + year muted, total right as "N solved". Weekday header Mon-Sun. Calendar grid: days across, weeks down, 40px cells, 6px gutters, radius 5; date small top-left, count large centred (dark ink on green, muted on empty); future cells faint with date only. Today: 2px fg outline. Footer: current streak left, month best right, numbers bright. Hover: GitHub tooltip wording.
+FIRST VIEWPORT: Card 344 wide (the United ticket's width), top-right. Header: "DSA" bold, month + year muted, total right as "N solved". Weekday header Mon-Sun. Calendar grid: days across, weeks down, 40px cells, 6px gutters, radius 5; date small top-left, count large centred (dark ink on clay, muted on empty); future cells faint with date only. Today: 2px fg outline. Footer: current streak left, month best right, numbers dark. Hover: GitHub tooltip wording.
 
 FORM: Canon (standing exit), GitHub contribution graph. seed:5f70c625d4907293
 
