@@ -18,11 +18,11 @@ Position: mirrors the United ticket. Rainmeter.ini [Dsa] WindowX=45R, AnchorX=0R
 
 THESIS: The month as a GitHub contribution graph: the familiar grid, executed with GitHub's own precision. It refuses novelty skins on a pattern the owner already reads fluently.
 
-OWN-WORLD: warm paper, a quiet cousin of the United ticket (user call, 2026-12-24: the green-on-dark GitHub palette stood out too much; similar colours to the ticket, never its exact ones). Canvas 243,241,236, border 214,211,204, empty cell 233,230,223 with a near-invisible 1px edge, one brick red 211,108,92 for solved (deepened on request, still softer than the ticket's red) with 44,14,9 count and 58,19,13 date. Text fg 34,32,29, muted 98,95,89, future dates 132,128,120. Hovering a day shows GitHub's tooltip wording. Segoe UI (the platform face, as GitHub uses system-ui). Card radius 6.
+OWN-WORLD: the United ticket's exact colours (user call, 2026-12-24, after trying GitHub dark and a softer lookalike palette). Canvas pure white 255,255,255 (user call; the ticket was made white to match), border 0,0,0,40, empty cell 238,238,235 with a near-invisible 1px edge, United red 218,41,28 for solved with white count and date, as on the matchday stub. Text fg 20,20,20, muted 105,105,105, future dates 150,150,146. Hovering a day shows GitHub's tooltip wording. Segoe UI (the platform face, as GitHub uses system-ui). Card radius 6.
 
 STORY: Glance: total this month, which days are filled, today's count. Done.
 
-FIRST VIEWPORT: Card 344 wide (the United ticket's width), top-right. Header: "DSA" bold, month + year muted, total right as "N solved". Weekday header Mon-Sun. Calendar grid: days across, weeks down, 40px cells, 6px gutters, radius 5; date small top-left, count large centred (dark ink on brick, muted on empty); future cells faint with date only. Today: 2px fg outline. Footer: current streak left, month best right, numbers dark. Hover: GitHub tooltip wording.
+FIRST VIEWPORT: Card 344 wide (the United ticket's width), top-right. Header: "DSA" bold, month + year muted, total right as "N solved". Weekday header Mon-Sun. Calendar grid: days across, weeks down, 40px cells, 6px gutters, radius 5; date small top-left, count large centred (white on red, muted on empty); future cells faint with date only. Today: 2px fg outline. Footer: current streak left, month best right, numbers dark. Hover: GitHub tooltip wording.
 
 FORM: Canon (standing exit), GitHub contribution graph. seed:5f70c625d4907293
 

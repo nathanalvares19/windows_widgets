@@ -3,7 +3,7 @@ name: United Matchday Ticket
 description: The next Manchester United fixture printed as a matchday ticket on the desktop.
 colors:
   united-red: "rgb(218, 41, 28)"
-  ticket-paper: "rgb(250, 250, 248)"
+  ticket-paper: "rgb(255, 255, 255)"
   thermal-ink: "rgb(20, 20, 20)"
   small-print-grey: "rgb(105, 105, 105)"
   perforation-grey: "rgb(150, 150, 146)"

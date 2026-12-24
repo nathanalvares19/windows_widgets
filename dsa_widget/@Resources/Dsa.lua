@@ -3,11 +3,11 @@
 local W, P, TOP = 344, 14, 64     -- card width (matches the United ticket), padding, grid top
 local C, PITCH = 40, 46           -- cell size, cell + gutter
 
--- warm paper and faded red: cousins of the United ticket's colours, not copies
-local CANVAS, BORDER = '243,241,236', '214,211,204'
-local EMPTY, EDGE = '233,230,223', '34,32,29,18'
-local SOLVED, SOLVED_INK, SOLVED_DATE = '211,108,92', '44,14,9', '58,19,13'
-local FG, MUTED, FAINT = '34,32,29', '98,95,89', '132,128,120'
+-- the United ticket's own colours (UnitedMatchV2.ini); solved days match its red matchday stub
+local CANVAS, BORDER = '255,255,255', '0,0,0,40'
+local EMPTY, EDGE = '238,238,235', '0,0,0,18'
+local SOLVED, SOLVED_INK = '218,41,28', '255,255,255'
+local FG, MUTED, FAINT = '20,20,20', '105,105,105', '150,150,146'
 
 local function set(meter, option, value) SKIN:Bang('!SetOption', meter, option, value) end
 local function show(meter, on) SKIN:Bang(on and '!ShowMeter' or '!HideMeter', meter) end
@@ -81,7 +81,7 @@ function Update()
             set(num, 'Text', d)
             set(num, 'X', x + 5)
             set(num, 'Y', y + 3)
-            set(num, 'FontColor', n > 0 and not future and SOLVED_DATE or future and FAINT or MUTED)
+            set(num, 'FontColor', n > 0 and not future and SOLVED_INK or future and FAINT or MUTED)
             show(num, true)
 
             show(count, not future)
