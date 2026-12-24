@@ -6,7 +6,7 @@ local C, PITCH = 40, 46           -- cell size, cell + gutter
 -- warm paper and faded red: cousins of the United ticket's colours, not copies
 local CANVAS, BORDER = '243,241,236', '214,211,204'
 local EMPTY, EDGE = '233,230,223', '34,32,29,18'
-local SOLVED, SOLVED_INK, SOLVED_DATE = '224,177,166', '66,27,20', '112,54,43'
+local SOLVED, SOLVED_INK, SOLVED_DATE = '211,108,92', '44,14,9', '58,19,13'
 local FG, MUTED, FAINT = '34,32,29', '98,95,89', '132,128,120'
 
 local function set(meter, option, value) SKIN:Bang('!SetOption', meter, option, value) end
